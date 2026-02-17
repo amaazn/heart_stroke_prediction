@@ -1,11 +1,15 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
+
 
 # Load saved model, scaler, and expected columns
-model = joblib.load("KNN_heart.pkl")
-scaler = joblib.load("scaler.pkl")
-expected_columns = joblib.load("Columns.pkl")
+BASE_DIR = os.path.dirname(__file__)
+
+model = joblib.load(os.path.join(BASE_DIR, "KNN_heart.pkl"))
+scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
+expected_columns = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))
 
 st.title("Heart Stroke Prediction by Amaan")
 st.markdown("Provide the following details to check your heart stroke risk:")
@@ -62,4 +66,5 @@ if st.button("Predict"):
     if prediction == 1:
         st.error("⚠️ High Risk of Heart Disease")
     else:
+
         st.success("✅ Low Risk of Heart Disease")
