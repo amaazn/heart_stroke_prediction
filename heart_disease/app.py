@@ -11,7 +11,7 @@ model = joblib.load(os.path.join(BASE_DIR, "KNN_heart.pkl"))
 scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
 expected_columns = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))
 
-st.title("Heart Stroke Prediction by Amaan")
+st.title("Heart Stroke Prediction")
 st.markdown("Provide the following details to check your heart stroke risk:")
 
 # Collect user input
@@ -68,3 +68,4 @@ if st.button("Predict"):
     else:
 
         st.success("✅ Low Risk of Heart Disease")
+
